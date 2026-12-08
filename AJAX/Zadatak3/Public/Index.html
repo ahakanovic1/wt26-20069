@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Pretraga kataloga</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        li {
+            padding: 10px;
+            border-bottom: 1px solid gray;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Pretraga kataloga</h1>
+
+    <input type="text"
+           id="naziv"
+           placeholder="Unesite naziv">
+
+    <select id="kategorija">
+
+        <option value="Sve">Sve</option>
+
+        <option value="Racunari">Racunari</option>
+
+        <option value="Monitori">Monitori</option>
+
+        <option value="Periferija">Periferija</option>
+
+    </select>
+
+    <button id="dugme" onclick="pretrazi()">
+        Pretrazi
+    </button>
+
+    <p id="status"></p>
+
+    <ul id="rezultati"></ul>
+
+    <script>
+
+        function pretrazi() {
+
+            const naziv =
+                document.getElementById("naziv").value;
+
+            const kategorija =
+                document.getElementById("kategorija").value;
+
+            const status =
+                document.getElementById("status");
+
+            const rezultati =
+                document.getElementById("rezultati");
+
+            const dugme =
+                document.getElementById("dugme");
+
+            dugme.disabled = true;
+
+            status.textContent = "Ucitavanje...";
+
+            rezultati.innerHTML = "";
+
+            const url =
+                "/pretraga?naziv=" +
+                encodeURIComponent(naziv) +
+                "&kategorija=" +
+                encodeURIComponent(kategorija);
+
+            const ajax = new XMLHttpRequest();
+
+            ajax.onload = function () {
+
+                if (ajax.status !== 200) {
+
+                    status.textContent =
+                        "Greska: " + ajax.status;
+
+                    return;
+                }
+
+                try {
+
+                    const podaci =
+                        JSON.parse(ajax.responseText);
+
+                    if (podaci.length === 0) {
+
+                        status.textContent =
+                            "Nema pronadjenih rezultata.";
+
+                        return;
+                    }
+
+                    status.textContent =
+                        "Broj rezultata: " + podaci.length;
+
+                    for (const proizvod of podaci) {
+
+                        const li =
+                            document.createElement("li");
+
+                        li.textContent =
+                            proizvod.naziv + " - " +
+                            proizvod.kategorija;
+
+                        rezultati.appendChild(li);
+
+                    }
+
+                } catch (err) {
+
+                    status.textContent =
+                        "Neispravan odgovor servera.";
+
+                }
+            };
+
+            ajax.onerror = function () {
+
+                status.textContent = "Mrezna greska.";
+
+            };
+
+            ajax.ontimeout = function () {
+
+                status.textContent =
+                    "Isteklo vrijeme cekanja.";
+
+            };
+
+            ajax.onabort = function () {
+
+                status.textContent =
+                    "Zahtjev prekinut.";
+
+            };
+
+            ajax.onloadend = function () {
+
+                dugme.disabled = false;
+
+            };
+
+            ajax.open("GET", url, true);
+
+            ajax.timeout = 10000;
+
+            ajax.send();
+        }
+
+    </script>
+
+</body>
+
+</html>

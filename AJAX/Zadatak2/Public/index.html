@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Stanje sala</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .resursi {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .resurs {
+            flex: 1;
+            border: 1px solid gray;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Stanje fakultetskih sala</h1>
+
+    <div class="resursi">
+
+        <div class="resurs">
+
+            <h2>Sala 1</h2>
+
+            <p id="sala1">Podaci nisu ucitani.</p>
+
+        </div>
+
+        <div class="resurs">
+
+            <h2>Sala 2</h2>
+
+            <p id="sala2">Podaci nisu ucitani.</p>
+
+        </div>
+
+    </div>
+
+    <button id="dugme" onclick="osvjezi()">
+        Osvjezi podatke
+    </button>
+
+    <script>
+
+        function ucitajResurs(url, elementId, zavrseno) {
+
+            const element =
+                document.getElementById(elementId);
+
+            element.textContent = "Ucitavanje...";
+
+            const ajax = new XMLHttpRequest();
+
+            ajax.onload = function () {
+
+                if (ajax.status === 200) {
+
+                    try {
+
+                        const podaci =
+                            JSON.parse(ajax.responseText);
+
+                        element.textContent =
+                            podaci.naziv +
+                            " - slobodnih mjesta: " +
+                            podaci.slobodnaMjesta;
+
+                    } catch (err) {
+
+                        element.textContent =
+                            "Neispravan JSON odgovor.";
+
+                    }
+
+                } else {
+
+                    element.textContent =
+                        "Greska: " + ajax.status;
+
+                }
+            };
+
+            ajax.onerror = function () {
+
+                element.textContent = "Mrezna greska.";
+
+            };
+
+            ajax.ontimeout = function () {
+
+                element.textContent =
+                    "Isteklo vrijeme cekanja.";
+
+            };
+
+            ajax.onabort = function () {
+
+                element.textContent = "Zahtjev prekinut.";
+
+            };
+
+            ajax.onloadend = function () {
+
+                zavrseno();
+
+            };
+
+            ajax.open("GET", url, true);
+
+            ajax.timeout = 10000;
+
+            ajax.send();
+
+        }
+
+        function osvjezi() {
+
+            const dugme =
+                document.getElementById("dugme");
+
+            dugme.disabled = true;
+
+            let preostalo = 2;
+
+            function zavrsenZahtjev() {
+
+                preostalo--;
+
+                if (preostalo === 0) {
+
+                    dugme.disabled = false;
+
+                }
+            }
+
+            ucitajResurs(
+                "/sala1",
+                "sala1",
+                zavrsenZahtjev
+            );
+
+            ucitajResurs(
+                "/sala2",
+                "sala2",
+                zavrsenZahtjev
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

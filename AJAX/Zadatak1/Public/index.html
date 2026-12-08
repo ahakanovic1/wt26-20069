@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX navigacija</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        nav {
+            display: flex;
+        }
+
+        nav a {
+            padding: 15px 20px;
+            border: 1px solid gray;
+            background: #eeeeee;
+            color: black;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: #cccccc;
+        }
+
+        #sadrzaj {
+            border: 1px solid gray;
+            padding: 20px;
+            min-height: 150px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>AJAX navigacija</h1>
+
+    <nav>
+
+        <a href="stranica1.html"
+           onclick="ucitaj(event, 'stranica1.html')">
+            Stranica 1
+        </a>
+
+        <a href="stranica2.html"
+           onclick="ucitaj(event, 'stranica2.html')">
+            Stranica 2
+        </a>
+
+        <a href="stranica3.html"
+           onclick="ucitaj(event, 'stranica3.html')">
+            Stranica 3
+        </a>
+
+    </nav>
+
+    <div id="sadrzaj"></div>
+
+    <script>
+
+        let posljednjiZahtjev = 0;
+
+        function ucitaj(event, datoteka) {
+
+            if (event)
+                event.preventDefault();
+
+            const brojZahtjeva = ++posljednjiZahtjev;
+
+            const ajax = new XMLHttpRequest();
+
+            const sadrzaj =
+                document.getElementById("sadrzaj");
+
+            sadrzaj.textContent = "Ucitavanje...";
+
+            ajax.onreadystatechange = function () {
+
+                if (ajax.readyState !== 4)
+                    return;
+
+                if (brojZahtjeva !== posljednjiZahtjev)
+                    return;
+
+                if (ajax.status === 200) {
+
+                    sadrzaj.innerHTML = ajax.responseText;
+
+                } else {
+
+                    sadrzaj.textContent =
+                        "Greska pri ucitavanju.";
+
+                }
+            };
+
+            ajax.open("GET", datoteka, true);
+
+            ajax.send();
+
+        }
+
+        ucitaj(null, "stranica1.html");
+
+    </script>
+
+</body>
+</html>
