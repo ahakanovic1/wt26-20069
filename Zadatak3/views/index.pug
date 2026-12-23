@@ -1,0 +1,30 @@
+doctype html
+html(lang="bs")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1")
+        title Nacrt prijedloga aktivnosti
+    body
+        h1 Nacrt prijedloga aktivnosti
+        form#forma
+            p
+                label(for="naslov") Naslov:
+                br
+                input#naslov(type="text", name="naslov")
+            p
+                label(for="opis") Kratki opis:
+                br
+                textarea#opis(name="opis", rows="5", cols="40")
+            p
+                label(for="kategorija") Kategorija:
+                br
+                select#kategorija(name="kategorija")
+                    option(value="") Odaberite kategoriju
+                    each kategorija in kategorije
+                        option(value=kategorija)= kategorija
+            button#sacuvaj(type="button") Sačuvaj
+            |
+            |
+            button#obrisi(type="button") Obriši nacrt
+        p#poruka(role="status")
+        script(src="/nacrt.js")

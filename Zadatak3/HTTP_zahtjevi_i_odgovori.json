@@ -1,0 +1,133 @@
+[
+  {
+    "test": "Nema nacrta",
+    "zahtjev": {
+      "metoda": "GET",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "nacrt": null
+      }
+    }
+  },
+  {
+    "test": "Sačuvaj",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/nacrt",
+      "tijelo": {
+        "naslov": "Radionica programiranja",
+        "opis": "Uvod u web tehnologije",
+        "kategorija": "Edukacija"
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "uspjeh": true,
+        "poruka": "Nacrt je uspješno sačuvan!"
+      }
+    }
+  },
+  {
+    "test": "Dohvat nakon ponovnog otvaranja",
+    "zahtjev": {
+      "metoda": "GET",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "nacrt": {
+          "naslov": "Radionica programiranja",
+          "opis": "Uvod u web tehnologije",
+          "kategorija": "Edukacija"
+        }
+      }
+    }
+  },
+  {
+    "test": "Druga sesija",
+    "zahtjev": {
+      "metoda": "GET",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "nacrt": null
+      }
+    }
+  },
+  {
+    "test": "Nevažeća kategorija",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/nacrt",
+      "tijelo": {
+        "naslov": "Radionica programiranja",
+        "opis": "Uvod u web tehnologije",
+        "kategorija": "Nepoznata"
+      }
+    },
+    "odgovor": {
+      "status": 400,
+      "tijelo": {
+        "uspjeh": false,
+        "poruka": "Odabrana kategorija nije ispravna."
+      }
+    }
+  },
+  {
+    "test": "Obriši nacrt",
+    "zahtjev": {
+      "metoda": "DELETE",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "uspjeh": true,
+        "poruka": "Nacrt je uspješno obrisan."
+      }
+    }
+  },
+  {
+    "test": "Nakon brisanja",
+    "zahtjev": {
+      "metoda": "GET",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "nacrt": null
+      }
+    }
+  },
+  {
+    "test": "Druga sesija nakon brisanja prve",
+    "zahtjev": {
+      "metoda": "GET",
+      "putanja": "/nacrt",
+      "tijelo": null
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "nacrt": {
+          "naslov": "Druga aktivnost",
+          "opis": "Opis",
+          "kategorija": "Sport"
+        }
+      }
+    }
+  }
+]

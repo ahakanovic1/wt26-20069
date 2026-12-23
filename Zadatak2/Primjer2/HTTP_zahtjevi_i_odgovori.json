@@ -1,0 +1,254 @@
+[
+  {
+    "test": "Nova igra",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": null
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "poruka": "Nova igra",
+          "broj_pokusaja": 10,
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Neispravan unos",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 101
+      }
+    },
+    "odgovor": {
+      "status": 400,
+      "tijelo": {
+        "pokusaj": {
+          "poruka": "Unesite cijeli broj od 1 do 100",
+          "broj_pokusaja": 10,
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Pokušaj",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 1
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 9,
+          "poruka": "Broj je veći!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Deseti promašaj",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 1
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 0,
+          "poruka": "Game over!",
+          "zavrsena": true
+        }
+      }
+    }
+  },
+  {
+    "test": "Pokušaj poslije kraja",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 1
+      }
+    },
+    "odgovor": {
+      "status": 409,
+      "tijelo": {
+        "pokusaj": {
+          "poruka": "Prvo pokrenite novu igru",
+          "broj_pokusaja": 0,
+          "zavrsena": true
+        }
+      }
+    }
+  },
+  {
+    "test": "Ponovni početak",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": null
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "poruka": "Nova igra",
+          "broj_pokusaja": 10,
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 50
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 9,
+          "poruka": "Broj je veći!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 75
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 8,
+          "poruka": "Broj je veći!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 88
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 7,
+          "poruka": "Broj je manji!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 81
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 6,
+          "poruka": "Broj je veći!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 84
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 5,
+          "poruka": "Broj je veći!",
+          "zavrsena": false
+        }
+      }
+    }
+  },
+  {
+    "test": "Binarna pretraga",
+    "zahtjev": {
+      "metoda": "POST",
+      "putanja": "/",
+      "Content-Type": "application/json",
+      "tijelo": {
+        "pokusaj": 86
+      }
+    },
+    "odgovor": {
+      "status": 200,
+      "tijelo": {
+        "pokusaj": {
+          "broj_pokusaja": 4,
+          "poruka": "Pogodak!",
+          "zavrsena": true
+        }
+      }
+    }
+  }
+]
