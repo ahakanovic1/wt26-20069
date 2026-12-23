@@ -1,0 +1,8 @@
+# NPM paketi
+node_modules/
+
+# Povjerljivi podaci
+.env
+
+# Log datoteke
+*.log
