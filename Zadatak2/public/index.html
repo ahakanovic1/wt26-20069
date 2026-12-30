@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Javni pregled prijava</title>
+</head>
+
+<body>
+
+    <h1>Javni pregled prijava</h1>
+
+    <button onclick="ucitajPrijave()">
+        Ucitaj prijave
+    </button>
+
+    <ul id="lista"></ul>
+
+    <p id="poruka"></p>
+
+    <script>
+
+        async function ucitajPrijave() {
+
+            const lista =
+                document.getElementById("lista");
+
+            const poruka =
+                document.getElementById("poruka");
+
+            lista.textContent = "";
+            poruka.textContent = "";
+
+            try {
+
+                const odgovor = await fetch("/prijave");
+
+                if (!odgovor.ok) {
+                    throw new Error("Greska na serveru.");
+                }
+
+                const prijave = await odgovor.json();
+
+                prijave.forEach(prijava => {
+
+                    const element =
+                        document.createElement("li");
+
+                    element.textContent =
+                        prijava.id + " - " + prijava.naziv;
+
+                    lista.appendChild(element);
+                });
+
+            } catch (err) {
+
+                poruka.textContent =
+                    "Prijave nije moguce ucitati.";
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
